@@ -8,11 +8,45 @@
 # Python ASM — 승인된 자산의 공격 표면 분석
 
 **Attack Surface Management · Python · Nmap · HTTP · Finding JSON**  
-**확인된 개발·테스트 활동:** 2026.02–2026.09
+**확인된 개발·테스트 활동:** 2026.01–2026.09
 
 ## 왜 만들었나
 
 열려 있는 포트를 발견했다고 해서 해당 서비스나 취약점이 확정되는 것은 아닙니다. 실제 Nmap 서비스명 추정 불일치 경험을 바탕으로, **관찰한 사실과 추정한 위험을 분리하고 승인된 범위에서 반복 가능한 자산 진단 결과를 만들자**는 목표로 진행했습니다.
+
+## 실제 실행 결과
+
+### 01 · ASM 자동 분석 보고서
+
+2026년 1월 22일 09:04 UTC, 당시 실습용 AWS EC2 자산을 분석한 **실제 실행 결과**입니다. 기존 프로젝트 기록에서 복구한 보고서와 JSON의 대상 IP만 공개용으로 마스킹했습니다.
+
+| 발견된 서비스 | 관찰 결과 | 서비스 위험 점수 |
+|---|---|---:|
+| 80/TCP · HTTP | nginx 1.18.0 · HTTP 200 · 보안 헤더 6종 누락 | 19/100 · Low |
+| 8080/TCP · HTTP Proxy | HTTP 200 · 보안 헤더 4종 누락 | 20/100 · Medium |
+| **자산 종합 위험도** | **Medium** | **22/100** |
+
+Swagger 문서는 HTTP 404였으며 CVE 매핑 결과는 비어 있었습니다. 이 점수는 당시 프레임워크의 자체 평가값이지 CVSS나 취약성 확정 결과가 아닙니다.
+
+**[실제 분석 보고서](assets/demo/report-20260122.md)** · **[실제 JSON 산출물](assets/demo/result-20260122.json)**
+
+### 02 · 서비스 식별 검증 화면
+
+2026년 1월 10일, 선행 팀 프로젝트의 테스트 서버에서 포트 개방 상태와 실제 서비스 동작을 대조한 기록입니다. Nmap 기본 서비스명과 실제 프로토콜을 구분해야 하는 이유를 보여줍니다.
+
+<p align="center"><img src="assets/demo/nmap-service-observation.png" width="690" alt="실제 Nmap 실행 화면: TCP 22 및 2323 포트 관찰"></p>
+
+<p align="center"><sub>Nmap 포트 관찰 · 원본 화면 일부 발췌</sub></p>
+
+<p align="center"><img src="assets/demo/curl-protocol-verification.png" width="420" alt="실제 curl 검증 화면: HTTP 응답 형식 오류"></p>
+
+<p align="center"><sub>curl 프로토콜 확인 · 대상 IP 마스킹 및 원본 화면 일부 발췌</sub></p>
+
+### 03 · 팀 프로젝트와 개인 확장
+
+초기 서비스 포트 스캐너는 공동 프로젝트로 진행했으며, 이 저장소는 공격 표면 분석과 결과 정규화 방향의 개인 확장입니다. 아래 팀원 저장소는 관련 구현 자료이며, 각 저장소의 모든 기능을 개인 작업으로 주장하지 않습니다.
+
+[팀 포트 스캐너 구현 (suhyeon514)](https://github.com/suhyeon514/port-scanner) · [스캐너 구현 (hwanseung1)](https://github.com/hwanseung1/scanner)
 
 ## 구현한 과정
 

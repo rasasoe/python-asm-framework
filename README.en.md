@@ -8,11 +8,43 @@
 # Python ASM — Authorized Attack Surface Analysis
 
 **Python · Nmap · HTTP context · Finding JSON**  
-**Documented development/test activity:** February–September 2026
+**Documented development/test activity:** January–September 2026
 
 ## Why this project?
 
 An open port and a service label do not establish a verified vulnerability. An observed Nmap fingerprint mismatch prompted the question: **can we separate observations from hypotheses while producing repeatable findings only for authorized targets?**
+
+## Actual execution evidence
+
+### 01 · Generated ASM report
+
+Recovered from the historical AWS EC2 lab run on **2026-01-22 at 09:04 UTC**. The target IP has been replaced in the public copies.
+
+| Observed service | Result | Service risk |
+|---|---|---:|
+| 80/TCP · HTTP | nginx 1.18.0 · HTTP 200 · 6 missing security headers | 19/100 · Low |
+| 8080/TCP · HTTP proxy | HTTP 200 · 4 missing security headers | 20/100 · Medium |
+| **Aggregate asset risk** | **Medium** | **22/100** |
+
+Swagger returned HTTP 404 and CVE mapping was empty. These are historical project-specific scores, not CVSS scores or confirmed vulnerabilities.
+
+**[Generated report (Korean)](assets/demo/report-20260122.md)** · **[Actual JSON output](assets/demo/result-20260122.json)**
+
+### 02 · Service identification verification
+
+Original screenshots from the preceding team lab on January 10, 2026 illustrate the distinction between Nmap's default service labels and observed protocol behavior.
+
+<p align="center"><img src="assets/demo/nmap-service-observation.png" width="690" alt="Actual Nmap port observation"></p>
+<p align="center"><sub>Nmap output, cropped from the original screenshot</sub></p>
+
+<p align="center"><img src="assets/demo/curl-protocol-verification.png" width="420" alt="Actual curl protocol verification"></p>
+<p align="center"><sub>curl output, cropped and target IP redacted</sub></p>
+
+### 03 · Team work and individual extension
+
+The earlier service scanner was a collaborative project; this repository extends the work toward attack surface analysis and normalized findings. Related team repositories are linked for context, not as claims of individual ownership of all features.
+
+[Team scanner (suhyeon514)](https://github.com/suhyeon514/port-scanner) · [Scanner implementation (hwanseung1)](https://github.com/hwanseung1/scanner)
 
 ## Implemented workflow
 
@@ -24,7 +56,7 @@ An open port and a service label do not establish a verified vulnerability. An o
 
 ---
 
-## Why this project?
+## Architecture
 
 Port lists alone rarely communicate what an exposed service means. This prototype joins Nmap service discovery, optional HTTP/OpenAPI observations and public vulnerability references into an evidence-oriented risk summary.
 

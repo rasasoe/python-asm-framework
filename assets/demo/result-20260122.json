@@ -1,0 +1,107 @@
+{
+  "asset": {
+    "type": "host",
+    "ip": "192.0.2.10",
+    "environment": "public"
+  },
+  "technical_attack_surface": {
+    "ports": [
+      {
+        "port": 80,
+        "protocol": "tcp",
+        "service": "http",
+        "product": "nginx",
+        "version": "1.18.0",
+        "extrainfo": "Ubuntu",
+        "exposure": [],
+        "config": {
+          "http_status": 200,
+          "server_header": "nginx/1.18.0 (Ubuntu)",
+          "x_powered_by": "",
+          "missing_security_headers": [
+            "content-security-policy",
+            "strict-transport-security",
+            "permissions-policy",
+            "referrer-policy",
+            "x-content-type-options",
+            "x-frame-options"
+          ],
+          "deprecated_policy": false
+        },
+        "cve_matches": [],
+        "public_scan": true
+      },
+      {
+        "port": 8080,
+        "protocol": "tcp",
+        "service": "http-proxy",
+        "product": "",
+        "version": "",
+        "extrainfo": "",
+        "exposure": [],
+        "config": {
+          "http_status": 200,
+          "server_header": "",
+          "x_powered_by": "",
+          "missing_security_headers": [
+            "content-security-policy",
+            "strict-transport-security",
+            "permissions-policy",
+            "referrer-policy"
+          ],
+          "deprecated_policy": true
+        },
+        "cve_matches": [],
+        "public_scan": true
+      }
+    ],
+    "os_guess": "Unknown",
+    "nse_findings": ""
+  },
+  "functional_attack_surface": {
+    "api_endpoints": [],
+    "swagger_meta": {
+      "swagger_url": "http://192.0.2.10:80/api-docs/swagger.yaml",
+      "available": false,
+      "error": "404 Client Error: Not Found for url: http://192.0.2.10:80/api-docs/swagger.yaml"
+    },
+    "ui_functions": []
+  },
+  "vulnerability_context": {
+    "cve_matches": [],
+    "nvd_enriched": [],
+    "risk_notes": [
+      "CVE mapping is knowledge-based only; no exploitation or intrusive validation performed."
+    ]
+  },
+  "risk_summary": {
+    "asset_total": 22,
+    "asset_level": "Medium",
+    "services": [
+      {
+        "port": 8080,
+        "service": "http-proxy",
+        "total": 20,
+        "level": "Medium",
+        "breakdown": {
+          "exposure": 15,
+          "config": 5,
+          "vuln_knowledge": 0,
+          "functional": 0
+        }
+      },
+      {
+        "port": 80,
+        "service": "http",
+        "total": 19,
+        "level": "Low",
+        "breakdown": {
+          "exposure": 15,
+          "config": 4,
+          "vuln_knowledge": 0,
+          "functional": 0
+        }
+      }
+    ]
+  }
+}
